@@ -11,13 +11,26 @@ import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 export function Navbar() {
   const { identity, navigation } = PORTFOLIO_DATA;
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const checkScroll = () => {
+      const hero = document.getElementById("home");
+      if (!hero) {
+        setPastHero(window.scrollY > 120);
+        return;
+      }
+      const rect = hero.getBoundingClientRect();
+      setPastHero(rect.bottom <= 80);
+    };
+
+    checkScroll();
+    window.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -33,22 +46,27 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const iconTileClass =
-    "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] border border-[#e5e5e5] bg-white text-[#0c0407] shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0c0407] sm:h-9 sm:w-9 sm:rounded-[8px]";
+  const iconTileClass = pastHero
+    ? "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] border border-[#e5e5e5] bg-white text-[#0c0407] shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0c0407] sm:h-9 sm:w-9 sm:rounded-[8px]"
+    : "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] border border-[#f0dd8d]/25 bg-[#f0dd8d]/10 text-[#f0dd8d] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#f0dd8d] hover:bg-[#f0dd8d] hover:text-[#5a0c14] sm:h-9 sm:w-9 sm:rounded-[8px]";
 
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-40 w-full transition-colors duration-300 ${
-          scrolled
+          pastHero
             ? "border-b border-[#e5e5e5] bg-[#f4f4f5]/90 text-[#0c0407] backdrop-blur-md"
-            : "border-b border-black/[0.06] bg-white/65 text-[#0c0407] backdrop-blur-md"
+            : "border-b border-[#f0dd8d]/15 bg-[#4a0910]/65 text-[#f0dd8d] backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex h-[64px] max-w-[1120px] items-center justify-between gap-2 px-4 sm:h-[68px] sm:gap-4 sm:px-8">
           {/* Left: Jax Orion Avatar + Name & Role */}
           <a href="#home" className="group flex min-w-0 items-center gap-2.5 sm:gap-3">
-            <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#d4d4d8] sm:h-10 sm:w-10">
+            <span
+              className={`relative h-9 w-9 shrink-0 overflow-hidden rounded-full border sm:h-10 sm:w-10 ${
+                pastHero ? "border-[#d4d4d8]" : "border-[#f0dd8d]/40"
+              }`}
+            >
               <Image
                 src={identity.portraitImage}
                 alt={identity.name}
@@ -58,10 +76,14 @@ export function Navbar() {
               />
             </span>
             <span className="min-w-0 leading-tight">
-              <span className="block whitespace-nowrap text-sm font-semibold tracking-[-0.02em] text-[#0c0407]">
+              <span className="block whitespace-nowrap text-sm font-semibold tracking-[-0.02em]">
                 {identity.name}
               </span>
-              <span className="block whitespace-nowrap text-[11px] text-[#666666] sm:text-xs">
+              <span
+                className={`block whitespace-nowrap text-[11px] sm:text-xs ${
+                  pastHero ? "text-[#666666]" : "text-[#f0dd8d]/75"
+                }`}
+              >
                 Full-Stack Developer
               </span>
             </span>
@@ -74,14 +96,20 @@ export function Navbar() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              <span className="text-xs font-medium text-[#3f3f46]">
+              <span
+                className={`text-xs font-medium ${
+                  pastHero ? "text-[#3f3f46]" : "text-[#f0dd8d]/90"
+                }`}
+              >
                 Open for projects
               </span>
             </div>
 
             <span
               aria-hidden="true"
-              className="hidden h-5 w-px bg-[#d4d4d8] sm:block"
+              className={`hidden h-5 w-px sm:block ${
+                pastHero ? "bg-[#d4d4d8]" : "bg-[#f0dd8d]/20"
+              }`}
             />
 
             <div className="flex items-center gap-1.5 sm:gap-2">

@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Download, Sparkles } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { EASE_JAXON, FadeUp } from "@/components/MotionPrimitives";
+import { HeroLiquidBackground } from "@/components/HeroLiquidBackground";
 
 interface DeckCardConfig {
   id: string;
@@ -90,48 +91,10 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#e8eaef] pt-24 pb-16 text-[#0c0407] sm:pt-28 sm:pb-20 lg:pt-28 lg:pb-24"
+      className="relative overflow-hidden bg-[#5a0c14] pt-24 pb-16 text-[#f0dd8d] sm:pt-28 sm:pb-20 lg:pt-28 lg:pb-24"
     >
-      {/* Architectural mist-slate daylight & subtle blueprint grid backdrop */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {/* Soft studio daylight gradients */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 75% 60% at 22% 18%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 65%), radial-gradient(ellipse 70% 55% at 82% 28%, rgba(203, 207, 218, 0.72) 0%, rgba(203, 207, 218, 0) 68%), radial-gradient(ellipse 65% 55% at 50% 58%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #e7e9ee 0%, #eff0f4 55%, #ffffff 100%)",
-          }}
-        />
-        {/* Masked hairline architectural grid */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundSize: "64px 64px",
-            backgroundImage:
-              "linear-gradient(to right, rgba(12, 4, 7, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(12, 4, 7, 0.045) 1px, transparent 1px)",
-            maskImage:
-              "radial-gradient(ellipse 85% 78% at 50% 42%, black 35%, transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 85% 78% at 50% 42%, black 35%, transparent 100%)",
-          }}
-        />
-        {/* Diagonal natural studio light shaft */}
-        <div
-          className="absolute -top-24 left-1/4 h-[140%] w-[38%] -rotate-12 opacity-60 blur-3xl"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.85) 50%, transparent 100%)",
-          }}
-        />
-        {/* Fine matte plaster grain */}
-        <div
-          className="absolute inset-0 opacity-30 mix-blend-multiply"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E\")",
-          }}
-        />
-      </div>
+      {/* Live 60fps WebGL GLSL Liquid Silk Shader Background */}
+      <HeroLiquidBackground />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
         {/* Centered Jaxon-style Greeting directly above SOFTWARE ENGINEER */}
@@ -141,7 +104,7 @@ export function HeroSection() {
           y={10}
           className="mb-5 text-center sm:mb-7"
         >
-          <p className="text-lg font-medium tracking-[-0.02em] text-[#0c0407] sm:text-xl">
+          <p className="text-lg font-medium tracking-[-0.02em] text-[#f0dd8d] sm:text-xl">
             {identity.greeting}
           </p>
         </FadeUp>
@@ -152,7 +115,7 @@ export function HeroSection() {
             initial={{ y: "100%", opacity: 0.01 }}
             animate={{ y: "0%", opacity: 1 }}
             transition={{ duration: 0.85, delay: 0.08, ease: EASE_JAXON }}
-            className="novak-wordmark text-[clamp(2.85rem,10.2vw,8.75rem)] leading-[0.86] text-[#0c0407]"
+            className="novak-wordmark text-[clamp(2.85rem,10.2vw,8.75rem)] leading-[0.86] text-[#f0dd8d]"
           >
             {identity.heroWordmark}
           </motion.h1>
@@ -167,35 +130,35 @@ export function HeroSection() {
             y={22}
             className="order-2 space-y-4 lg:order-1 lg:col-span-3 lg:pb-4"
           >
-            <p className="novak-wordmark text-xl font-bold tracking-wide text-[#0c0407]">
+            <p className="novak-wordmark text-xl font-bold tracking-wide text-[#f0dd8d]">
               {identity.leftHeading}
             </p>
-            <p className="max-w-[270px] text-xs leading-relaxed tracking-[0.05em] text-[#333333] uppercase sm:text-[13px]">
+            <p className="max-w-[270px] text-xs leading-relaxed tracking-[0.05em] text-[#f0dd8d]/85 uppercase sm:text-[13px]">
               {identity.heroBio}
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs font-semibold tracking-[0.14em] text-[#0c0407] uppercase">
+            <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs font-semibold tracking-[0.14em] text-[#f0dd8d] uppercase">
               <a
                 href={identity.github}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-opacity hover:opacity-60"
+                className="transition-opacity hover:opacity-70"
               >
                 GitHub
               </a>
-              <span className="text-[#0c0407]/25">/</span>
+              <span className="text-[#f0dd8d]/35">/</span>
               <a
                 href={identity.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-opacity hover:opacity-60"
+                className="transition-opacity hover:opacity-70"
               >
                 LinkedIn
               </a>
-              <span className="text-[#0c0407]/25">/</span>
+              <span className="text-[#f0dd8d]/35">/</span>
               <a
                 href={identity.resumePath}
                 download={identity.resumeFilename}
-                className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-60"
+                className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-70"
               >
                 <span>Resume</span>
                 <Download aria-hidden="true" className="h-3 w-3" />
@@ -240,7 +203,7 @@ export function HeroSection() {
                         }
                   }
                   whileHover={{ scale: 1.08, rotate: 0 }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0c0407] px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-white uppercase shadow-md"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#f0dd8d] px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] text-[#5a0c14] uppercase shadow-lg"
                 >
                   <Sparkles aria-hidden="true" className="h-3 w-3" />
                   <span>Selected Work</span>
@@ -312,10 +275,10 @@ export function HeroSection() {
                         }
                         style={{
                           boxShadow: isThisHovered
-                            ? "0 28px 54px rgba(12, 4, 7, 0.28), 0 10px 20px rgba(12, 4, 7, 0.14)"
-                            : "0 18px 36px rgba(12, 4, 7, 0.18), 0 6px 12px rgba(12, 4, 7, 0.1)",
+                            ? "0 28px 54px rgba(20, 2, 4, 0.65), 0 10px 20px rgba(20, 2, 4, 0.45)"
+                            : "0 22px 44px rgba(20, 2, 4, 0.5), 0 6px 12px rgba(20, 2, 4, 0.35)",
                         }}
-                        className="group relative block h-full w-full cursor-pointer overflow-hidden rounded-[10px] border-[4px] border-white bg-[#141418]"
+                        className="group relative block h-full w-full cursor-pointer overflow-hidden rounded-[10px] border-[4px] border-[#f0dd8d] bg-[#141418]"
                       >
                         <Image
                           src={card.image}
@@ -325,7 +288,7 @@ export function HeroSection() {
                           sizes="190px"
                           className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                         />
-                        <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent px-3 py-2.5 font-mono text-[10px] tracking-[0.12em] text-white uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent px-3 py-2.5 font-mono text-[10px] tracking-[0.12em] text-[#f0dd8d] uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                           {card.title}
                         </span>
                       </motion.a>
@@ -388,9 +351,9 @@ export function HeroSection() {
                       }
                       whileTap={{ y: -10, scale: 1.04 }}
                       style={{
-                        boxShadow: "0 14px 28px rgba(12, 4, 7, 0.18)",
+                        boxShadow: "0 16px 30px rgba(20, 2, 4, 0.45)",
                       }}
-                      className="relative block h-full w-full overflow-hidden rounded-[8px] border-[3px] border-white bg-[#141418]"
+                      className="relative block h-full w-full overflow-hidden rounded-[8px] border-[3px] border-[#f0dd8d] bg-[#141418]"
                     >
                       <Image
                         src={card.image}
@@ -414,7 +377,7 @@ export function HeroSection() {
             y={22}
             className="order-3 flex flex-col items-start space-y-5 lg:col-span-3 lg:items-end lg:pb-4 lg:text-right"
           >
-            <p className="max-w-[260px] text-xs leading-relaxed tracking-[0.05em] text-[#333333] uppercase sm:text-[13px]">
+            <p className="max-w-[260px] text-xs leading-relaxed tracking-[0.05em] text-[#f0dd8d]/85 uppercase sm:text-[13px]">
               {identity.heroRightStatement}
             </p>
 
@@ -424,23 +387,23 @@ export function HeroSection() {
                 href="#projects"
                 className="group inline-flex items-center gap-2"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0c0407]/35 text-[#0c0407] transition-all duration-300 group-hover:scale-105 group-hover:border-[#0c0407] group-hover:bg-[#0c0407] group-hover:text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#f0dd8d]/60 text-[#f0dd8d] transition-all duration-300 group-hover:scale-105 group-hover:border-[#f0dd8d] group-hover:bg-[#f0dd8d] group-hover:text-[#5a0c14]">
                   <ArrowRight
                     aria-hidden="true"
                     className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                   />
                 </span>
-                <span className="rounded-full bg-[#0c0407] px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-white uppercase transition-colors duration-200 group-hover:bg-[#221a1d]">
+                <span className="rounded-full bg-[#f0dd8d] px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-[#5a0c14] uppercase transition-colors duration-200 group-hover:bg-[#f5e7a8]">
                   Explore My Work
                 </span>
               </a>
             </div>
 
             <div className="flex items-baseline gap-2.5 pt-1">
-              <span className="novak-wordmark text-2xl font-bold text-[#0c0407]">
+              <span className="novak-wordmark text-2xl font-bold text-[#f0dd8d]">
                 FULL-STACK
               </span>
-              <span className="font-mono text-[11px] tracking-[0.14em] text-[#555555] uppercase">
+              <span className="font-mono text-[11px] tracking-[0.14em] text-[#f0dd8d]/75 uppercase">
                 End-to-End Systems
               </span>
             </div>
