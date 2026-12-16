@@ -47,8 +47,8 @@ export function Navbar() {
   }, [menuOpen]);
 
   const iconTileClass = pastHero
-    ? "inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#e5e5e5] bg-white text-[#0c0407] shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0c0407]"
-    : "inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-white/[0.14] bg-white/[0.08] text-[#f2efe4] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#f2efe4] hover:bg-[#f2efe4] hover:text-[#0b0b0e]";
+    ? "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] border border-[#e5e5e5] bg-white text-[#0c0407] shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0c0407] sm:h-9 sm:w-9 sm:rounded-[8px]"
+    : "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] border border-white/[0.14] bg-white/[0.08] text-[#f2efe4] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#f2efe4] hover:bg-[#f2efe4] hover:text-[#0b0b0e] sm:h-9 sm:w-9 sm:rounded-[8px]";
 
   return (
     <>
@@ -59,11 +59,11 @@ export function Navbar() {
             : "border-b border-white/[0.08] bg-[#0b0b0e]/75 text-[#f2efe4] backdrop-blur-md"
         }`}
       >
-        <div className="mx-auto flex h-[68px] max-w-[1120px] items-center justify-between gap-4 px-5 sm:px-8">
+        <div className="mx-auto flex h-[64px] max-w-[1120px] items-center justify-between gap-2 px-4 sm:h-[68px] sm:gap-4 sm:px-8">
           {/* Left: Jax Orion Avatar + Name & Role */}
-          <a href="#home" className="group flex items-center gap-3">
+          <a href="#home" className="group flex min-w-0 items-center gap-2.5 sm:gap-3">
             <span
-              className={`relative h-10 w-10 shrink-0 overflow-hidden rounded-full border ${
+              className={`relative h-9 w-9 shrink-0 overflow-hidden rounded-full border sm:h-10 sm:w-10 ${
                 pastHero ? "border-[#d4d4d8]" : "border-white/20"
               }`}
             >
@@ -75,12 +75,12 @@ export function Navbar() {
                 className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
               />
             </span>
-            <span className="leading-tight">
-              <span className="block text-sm font-semibold tracking-[-0.02em]">
+            <span className="min-w-0 leading-tight">
+              <span className="block whitespace-nowrap text-sm font-semibold tracking-[-0.02em]">
                 {identity.name}
               </span>
               <span
-                className={`block text-xs ${
+                className={`block whitespace-nowrap text-[11px] sm:text-xs ${
                   pastHero ? "text-[#71717a]" : "text-[#f2efe4]/65"
                 }`}
               >
@@ -90,7 +90,7 @@ export function Navbar() {
           </a>
 
           {/* Right: Live Availability Dot + Divider + GitHub / Mail / LinkedIn / Menu Icon Tiles */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex shrink-0 items-center gap-3 sm:gap-4">
             <div className="hidden items-center gap-2 sm:flex">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
@@ -112,7 +112,7 @@ export function Navbar() {
               }`}
             />
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <a
                 href={identity.github}
                 target="_blank"
