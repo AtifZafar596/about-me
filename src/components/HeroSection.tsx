@@ -90,19 +90,47 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#f4f3ef] pt-24 pb-16 text-[#0c0407] sm:pt-28 sm:pb-20 lg:pt-28 lg:pb-24"
+      className="relative overflow-hidden bg-[#e8eaef] pt-24 pb-16 text-[#0c0407] sm:pt-28 sm:pb-20 lg:pt-28 lg:pb-24"
     >
-      {/* Luminous pearl-alabaster liquid-silk backdrop fading smoothly into white below */}
+      {/* Architectural mist-slate daylight & subtle blueprint grid backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <Image
-          src="/images/hero-silk-light.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
+        {/* Soft studio daylight gradients */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 75% 60% at 22% 18%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 65%), radial-gradient(ellipse 70% 55% at 82% 28%, rgba(203, 207, 218, 0.72) 0%, rgba(203, 207, 218, 0) 68%), radial-gradient(ellipse 65% 55% at 50% 58%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #e7e9ee 0%, #eff0f4 55%, #ffffff 100%)",
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/45 via-white/20 to-white" />
+        {/* Masked hairline architectural grid */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundSize: "64px 64px",
+            backgroundImage:
+              "linear-gradient(to right, rgba(12, 4, 7, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(12, 4, 7, 0.045) 1px, transparent 1px)",
+            maskImage:
+              "radial-gradient(ellipse 85% 78% at 50% 42%, black 35%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 85% 78% at 50% 42%, black 35%, transparent 100%)",
+          }}
+        />
+        {/* Diagonal natural studio light shaft */}
+        <div
+          className="absolute -top-24 left-1/4 h-[140%] w-[38%] -rotate-12 opacity-60 blur-3xl"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.85) 50%, transparent 100%)",
+          }}
+        />
+        {/* Fine matte plaster grain */}
+        <div
+          className="absolute inset-0 opacity-30 mix-blend-multiply"
+          style={{
+            backgroundImage:
+              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E\")",
+          }}
+        />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
