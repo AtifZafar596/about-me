@@ -60,15 +60,3 @@ body {
   letter-spacing: -0.025em;
   text-transform: uppercase;
 }
-
-/* Monochrome liquid silk folds inspired by Novak's hero canvas */
-.novak-silk-bg {
-  background-color: #0b0b0e;
-  background-image:
-    radial-gradient(ellipse 85% 55% at 18% 18%, rgba(242, 239, 228, 0.16) 0%, rgba(242, 239, 228, 0.04) 38%, transparent 72%),
-    radial-gradient(ellipse 75% 50% at 82% 24%, rgba(242, 239, 228, 0.14) 0%, rgba(160, 156, 148, 0.05) 42%, transparent 74%),
-    radial-gradient(ellipse 95% 60% at 50% 62%, rgba(242, 239, 228, 0.11) 0%, rgba(242, 239, 228, 0.02) 48%, transparent 76%),
-    radial-gradient(ellipse 70% 45% at 14% 88%, rgba(242, 239, 228, 0.13) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 45% at 86% 84%, rgba(242, 239, 228, 0.12) 0%, transparent 68%),
-    linear-gradient(135deg, #09090c 0%, #16161b 32%, #0c0c10 58%, #1a1a20 82%, #09090c 100%);
-}

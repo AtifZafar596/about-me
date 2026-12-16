@@ -89,35 +89,20 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="novak-silk-bg relative overflow-hidden pt-24 pb-14 text-[#f2efe4] sm:pt-28 sm:pb-16 lg:pt-28 lg:pb-20"
+      className="relative overflow-hidden bg-[#f4f3ef] pt-24 pb-16 text-[#0c0407] sm:pt-28 sm:pb-20 lg:pt-28 lg:pb-24"
     >
-      {/* Subtle animated silk sheen layer */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-35 mix-blend-screen"
-        viewBox="0 0 1440 820"
-        preserveAspectRatio="none"
-      >
-        <defs>
-          <linearGradient id="silkWave1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#f2efe4" stopOpacity="0" />
-            <stop offset="48%" stopColor="#f2efe4" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#f2efe4" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M-80,260 C280,140 520,380 860,220 C1140,90 1320,240 1520,130"
-          fill="none"
-          stroke="url(#silkWave1)"
-          strokeWidth="64"
+      {/* Luminous pearl-alabaster liquid-silk backdrop fading smoothly into white below */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <Image
+          src="/images/hero-silk-light.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
         />
-        <path
-          d="M-100,610 C220,470 560,720 940,560 C1220,440 1360,590 1540,480"
-          fill="none"
-          stroke="url(#silkWave1)"
-          strokeWidth="52"
-        />
-      </svg>
+        <div className="absolute inset-0 bg-gradient-to-b from-white/45 via-white/20 to-white" />
+      </div>
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
         {/* Centered Jaxon-style Greeting directly above SOFTWARE ENGINEER */}
@@ -125,9 +110,9 @@ export function HeroSection() {
           immediate
           delay={0.05}
           y={10}
-          className="mb-6 text-center sm:mb-8"
+          className="mb-5 text-center sm:mb-7"
         >
-          <p className="text-lg font-medium tracking-[-0.02em] text-[#f2efe4] sm:text-xl">
+          <p className="text-lg font-medium tracking-[-0.02em] text-[#0c0407] sm:text-xl">
             {identity.greeting}
           </p>
         </FadeUp>
@@ -138,7 +123,7 @@ export function HeroSection() {
             initial={{ y: "100%", opacity: 0.01 }}
             animate={{ y: "0%", opacity: 1 }}
             transition={{ duration: 0.85, delay: 0.08, ease: EASE_JAXON }}
-            className="novak-wordmark text-[clamp(2.85rem,10.2vw,8.75rem)] leading-[0.86] text-[#f2efe4]"
+            className="novak-wordmark text-[clamp(2.85rem,10.2vw,8.75rem)] leading-[0.86] text-[#0c0407]"
           >
             {identity.heroWordmark}
           </motion.h1>
@@ -153,35 +138,35 @@ export function HeroSection() {
             y={22}
             className="order-2 space-y-4 lg:order-1 lg:col-span-3 lg:pb-4"
           >
-            <p className="novak-wordmark text-xl font-bold tracking-wide text-[#f2efe4]">
+            <p className="novak-wordmark text-xl font-bold tracking-wide text-[#0c0407]">
               {identity.leftHeading}
             </p>
-            <p className="max-w-[270px] text-xs leading-relaxed tracking-[0.06em] text-[#f2efe4]/75 uppercase sm:text-[13px]">
+            <p className="max-w-[270px] text-xs leading-relaxed tracking-[0.05em] text-[#333333] uppercase sm:text-[13px]">
               {identity.heroBio}
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs font-medium tracking-[0.14em] text-[#f2efe4] uppercase">
+            <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs font-semibold tracking-[0.14em] text-[#0c0407] uppercase">
               <a
                 href={identity.github}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-opacity hover:opacity-65"
+                className="transition-opacity hover:opacity-60"
               >
                 GitHub
               </a>
-              <span className="text-[#f2efe4]/30">/</span>
+              <span className="text-[#0c0407]/25">/</span>
               <a
                 href={identity.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-opacity hover:opacity-65"
+                className="transition-opacity hover:opacity-60"
               >
                 LinkedIn
               </a>
-              <span className="text-[#f2efe4]/30">/</span>
+              <span className="text-[#0c0407]/25">/</span>
               <a
                 href={identity.resumePath}
                 download={identity.resumeFilename}
-                className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-65"
+                className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-60"
               >
                 <span>Resume</span>
                 <Download aria-hidden="true" className="h-3 w-3" />
@@ -199,14 +184,14 @@ export function HeroSection() {
               }}
               className="relative h-[250px] w-[340px] sm:h-[360px] sm:w-[580px]"
             >
-              {/* Floating Tilted SELECTED WORK Tag (exact Novak Deck Tag) */}
+              {/* Floating Tilted SELECTED WORK Tag */}
               <motion.a
                 href="#projects"
                 initial={{ opacity: 0, y: -16, scale: 0.75, rotate: -3 }}
                 animate={{ opacity: 1, y: 0, scale: 1, rotate: -3 }}
                 transition={{ duration: 0.6, delay: 0.42, ease: EASE_JAXON }}
                 whileHover={{ scale: 1.06, rotate: 0 }}
-                className="absolute -top-3 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#f2efe4] px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-[#0b0b0e] uppercase shadow-lg sm:-top-4"
+                className="absolute -top-3 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#0c0407] px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-white uppercase shadow-md sm:-top-4"
               >
                 <Sparkles aria-hidden="true" className="h-3 w-3" />
                 <span>Selected Work</span>
@@ -216,9 +201,7 @@ export function HeroSection() {
               <div className="hidden sm:block">
                 {cards.map((card, idx) => {
                   const isThisHovered = hoveredCardId === card.id;
-                  const spreadShift = deckHovered
-                    ? (idx - 2) * 8
-                    : 0;
+                  const spreadShift = deckHovered ? (idx - 2) * 8 : 0;
                   const spreadRotate = deckHovered
                     ? card.baseRotate + (idx - 2) * 1.4
                     : card.baseRotate;
@@ -256,10 +239,10 @@ export function HeroSection() {
                         top: `${card.topDesktop}px`,
                         zIndex: isThisHovered ? 40 : card.baseZ,
                         boxShadow: isThisHovered
-                          ? "0 30px 60px rgba(0, 0, 0, 0.68), 0 10px 20px rgba(0, 0, 0, 0.45)"
-                          : "0 22px 44px rgba(0, 0, 0, 0.5), 0 6px 12px rgba(0, 0, 0, 0.35)",
+                          ? "0 28px 54px rgba(12, 4, 7, 0.28), 0 10px 20px rgba(12, 4, 7, 0.14)"
+                          : "0 18px 36px rgba(12, 4, 7, 0.18), 0 6px 12px rgba(12, 4, 7, 0.1)",
                       }}
-                      className="group absolute block h-[258px] w-[188px] cursor-pointer overflow-hidden rounded-[10px] border-[4px] border-[#f2efe4] bg-[#141418]"
+                      className="group absolute block h-[258px] w-[188px] cursor-pointer overflow-hidden rounded-[10px] border-[4px] border-white bg-[#141418]"
                     >
                       <Image
                         src={card.image}
@@ -269,7 +252,7 @@ export function HeroSection() {
                         sizes="190px"
                         className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                       />
-                      <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-3 py-2.5 font-mono text-[10px] tracking-[0.12em] text-[#f2efe4] uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent px-3 py-2.5 font-mono text-[10px] tracking-[0.12em] text-white uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                         {card.title}
                       </span>
                     </motion.a>
@@ -308,9 +291,9 @@ export function HeroSection() {
                       left: `${card.leftMobile}px`,
                       top: `${card.topMobile}px`,
                       zIndex: card.baseZ,
-                      boxShadow: "0 16px 30px rgba(0, 0, 0, 0.45)",
+                      boxShadow: "0 14px 28px rgba(12, 4, 7, 0.18)",
                     }}
-                    className="absolute block h-[160px] w-[116px] overflow-hidden rounded-[8px] border-[3px] border-[#f2efe4] bg-[#141418]"
+                    className="absolute block h-[160px] w-[116px] overflow-hidden rounded-[8px] border-[3px] border-white bg-[#141418]"
                   >
                     <Image
                       src={card.image}
@@ -333,7 +316,7 @@ export function HeroSection() {
             y={22}
             className="order-3 flex flex-col items-start space-y-5 lg:col-span-3 lg:items-end lg:pb-4 lg:text-right"
           >
-            <p className="max-w-[260px] text-xs leading-relaxed tracking-[0.06em] text-[#f2efe4]/75 uppercase sm:text-[13px]">
+            <p className="max-w-[260px] text-xs leading-relaxed tracking-[0.05em] text-[#333333] uppercase sm:text-[13px]">
               {identity.heroRightStatement}
             </p>
 
@@ -343,23 +326,23 @@ export function HeroSection() {
                 href="#projects"
                 className="group inline-flex items-center gap-2"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#f2efe4]/55 text-[#f2efe4] transition-all duration-300 group-hover:scale-105 group-hover:border-[#f2efe4] group-hover:bg-[#f2efe4] group-hover:text-[#0b0b0e]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0c0407]/35 text-[#0c0407] transition-all duration-300 group-hover:scale-105 group-hover:border-[#0c0407] group-hover:bg-[#0c0407] group-hover:text-white">
                   <ArrowRight
                     aria-hidden="true"
                     className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                   />
                 </span>
-                <span className="rounded-full bg-[#f2efe4] px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-[#0b0b0e] uppercase transition-colors duration-200 group-hover:bg-white">
+                <span className="rounded-full bg-[#0c0407] px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-white uppercase transition-colors duration-200 group-hover:bg-[#221a1d]">
                   Explore My Work
                 </span>
               </a>
             </div>
 
             <div className="flex items-baseline gap-2.5 pt-1">
-              <span className="novak-wordmark text-2xl font-bold text-[#f2efe4]">
+              <span className="novak-wordmark text-2xl font-bold text-[#0c0407]">
                 FULL-STACK
               </span>
-              <span className="font-mono text-[11px] tracking-[0.14em] text-[#f2efe4]/65 uppercase">
+              <span className="font-mono text-[11px] tracking-[0.14em] text-[#555555] uppercase">
                 End-to-End Systems
               </span>
             </div>
