@@ -36,7 +36,7 @@ function StackProjectCard({
         top: `${stickyTopPx}px`,
         zIndex: index + 1,
         boxShadow:
-          "0 -14px 36px rgba(12, 4, 7, 0.08), 0 10px 28px rgba(12, 4, 7, 0.06)",
+          "0 -14px 36px rgba(9, 9, 11, 0.06), 0 10px 28px rgba(9, 9, 11, 0.05)",
       }}
       onClick={() => onInspect(project)}
       role="button"
@@ -48,7 +48,7 @@ function StackProjectCard({
         }
       }}
       aria-label={`View ${project.name} case study`}
-      className="group sticky flex w-full origin-top cursor-pointer flex-col gap-6 rounded-[12px] border border-[#e4e4e0] bg-[#f7f7f5] p-4 transition-colors duration-300 hover:border-[#cacac4] focus-visible:ring-2 focus-visible:ring-[#0c0407] focus-visible:outline-none sm:p-6 lg:h-[540px] lg:flex-row lg:items-stretch lg:gap-10"
+      className="group sticky flex w-full origin-top cursor-pointer flex-col gap-6 rounded-[12px] border border-[#e4e4e7] bg-white p-4 transition-colors duration-300 hover:border-[#a1a1aa] focus-visible:ring-2 focus-visible:ring-[#0c0407] focus-visible:outline-none sm:p-6 lg:h-[540px] lg:flex-row lg:items-stretch lg:gap-10"
     >
       {/* Left: Large Visual Mockup */}
       <div className="relative h-[240px] w-full shrink-0 overflow-hidden rounded-[8px] bg-[#141416] sm:h-[320px] lg:h-full lg:w-[56%]">
@@ -94,7 +94,7 @@ function StackProjectCard({
             {project.stack.slice(0, 6).map((tech) => (
               <span
                 key={tech}
-                className="rounded-[3px] border border-[#e5e5e5] bg-white px-2.5 py-1 text-[11px] font-medium text-[#333333]"
+                className="rounded-[3px] border border-[#e4e4e7] bg-[#f4f4f5] px-2.5 py-1 text-[11px] font-medium text-[#333333]"
               >
                 {tech}
               </span>
@@ -103,7 +103,7 @@ function StackProjectCard({
         </div>
 
         {/* Bottom Novak Circular Arrow CTA + GitHub */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#e5e5e0] pt-5 lg:mt-0">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#e4e4e7] pt-5 lg:mt-0">
           <span className="inline-flex items-center gap-3.5">
             <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-[#0c0407] text-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
               <ArrowUpRight

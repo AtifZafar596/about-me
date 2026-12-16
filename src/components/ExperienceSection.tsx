@@ -2,15 +2,13 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Award, ChevronDown, GraduationCap } from "lucide-react";
+import { Award, ChevronDown } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { EASE_JAXON, FadeUp, TextReveal } from "@/components/MotionPrimitives";
 
 export function ExperienceSection() {
-  const [expandedId, setExpandedId] = useState<string | null>(
-    PORTFOLIO_DATA.experience[0]?.id ?? null
-  );
-  const { experience, education } = PORTFOLIO_DATA;
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const { experience } = PORTFOLIO_DATA;
 
   return (
     <section
@@ -108,48 +106,6 @@ export function ExperienceSection() {
               </FadeUp>
             );
           })}
-
-          {/* Education Block integrated cleanly below Experience */}
-          <FadeUp delay={0.18} y={14}>
-            <div className="py-7">
-              <div className="mb-3 flex items-center gap-2 text-[11px] font-bold tracking-[0.08em] text-[#666666] uppercase">
-                <GraduationCap aria-hidden="true" className="h-3.5 w-3.5 text-[#0c0407]" />
-                <span>Education</span>
-              </div>
-
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-lg font-bold tracking-[-0.02em] text-[#0c0407]">
-                    {education.degree}
-                  </h3>
-                  <p className="mt-0.5 text-sm font-medium text-[#4c4c4c]">
-                    {education.institution}
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-[#666666]">
-                    {education.gpaNote}
-                  </p>
-                </div>
-
-                <div className="text-right">
-                  <p className="text-sm font-semibold text-[#0c0407]">
-                    {education.period}
-                  </p>
-                  <p className="text-xs text-[#666666]">{education.location}</p>
-                </div>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {education.coursework.map((course) => (
-                  <span
-                    key={course}
-                    className="rounded-[3px] border border-[#e5e5e5] bg-[#f9f9f9] px-2.5 py-1 text-[11px] font-medium text-[#333333]"
-                  >
-                    {course}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </FadeUp>
         </div>
       </div>
     </section>

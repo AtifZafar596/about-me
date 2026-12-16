@@ -70,8 +70,8 @@ export const PORTFOLIO_DATA = {
       "Full-Stack Software Engineer building production web and mobile products across React, Next.js, Node.js, PostgreSQL, and React Native.",
     heroRightStatement:
       "Architecture, APIs and refined interfaces working together to ship reliable software.",
-    portraitImage: "/images/hero-portrait.jpg",
-    portraitAlt: "Studio portrait representing Atif Zafar, Full-Stack Software Engineer",
+    portraitImage: "/images/navbar-avatar.jpg",
+    portraitAlt: "Avatar of Atif Zafar, Full-Stack Software Engineer",
     email: "atifzafar596@gmail.com",
     phone: "(+92) 3067157546",
     location: "Lahore, Pakistan",
@@ -390,7 +390,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "vtech-valencia",
-      role: "Junior Developer (React Native)",
+      role: "Junior Developer",
       company: "VTech Valencia",
       period: "06/2023 – 02/2024",
       location: "Valencia, Lahore",

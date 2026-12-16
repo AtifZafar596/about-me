@@ -72,7 +72,7 @@ export function Navbar() {
                 alt={identity.name}
                 fill
                 sizes="40px"
-                className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                className="object-cover object-[50%_32%] transition-transform duration-300 group-hover:scale-105"
               />
             </span>
             <span className="min-w-0 leading-tight">
