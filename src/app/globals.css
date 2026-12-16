@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9f9f9;
+  --bg-portrait: #ebeced;
+  --fg-primary: #0c0407;
+  --fg-body: #333333;
+  --fg-muted: #666666;
+  --fg-subtle: #808080;
+  --border-light: #e5e5e5;
+  --border-medium: #cacaca;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--fg-primary);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-inter);
+  --font-condensed: var(--font-saira-condensed);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--fg-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--fg-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #0c0407;
+  color: #ffffff;
+}
+
+.jaxon-display {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  text-transform: uppercase;
+}
+
+.novak-wordmark {
+  font-family: var(--font-saira-condensed), var(--font-inter), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+/* Monochrome liquid silk folds inspired by Novak's hero canvas */
+.novak-silk-bg {
+  background-color: #0b0b0e;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 18% 18%, rgba(242, 239, 228, 0.16) 0%, rgba(242, 239, 228, 0.04) 38%, transparent 72%),
+    radial-gradient(ellipse 75% 50% at 82% 24%, rgba(242, 239, 228, 0.14) 0%, rgba(160, 156, 148, 0.05) 42%, transparent 74%),
+    radial-gradient(ellipse 95% 60% at 50% 62%, rgba(242, 239, 228, 0.11) 0%, rgba(242, 239, 228, 0.02) 48%, transparent 76%),
+    radial-gradient(ellipse 70% 45% at 14% 88%, rgba(242, 239, 228, 0.13) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at 86% 84%, rgba(242, 239, 228, 0.12) 0%, transparent 68%),
+    linear-gradient(135deg, #09090c 0%, #16161b 32%, #0c0c10 58%, #1a1a20 82%, #09090c 100%);
 }
