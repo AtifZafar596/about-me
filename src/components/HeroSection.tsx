@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Download, Sparkles } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { EASE_JAXON, FadeUp } from "@/components/MotionPrimitives";
@@ -80,6 +80,7 @@ export function HeroSection() {
   const { identity, deckCards } = PORTFOLIO_DATA;
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [deckHovered, setDeckHovered] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const cards: DeckCardConfig[] = deckCards.map((card, i) => ({
     ...card,
@@ -184,18 +185,39 @@ export function HeroSection() {
               }}
               className="relative h-[250px] w-[340px] sm:h-[360px] sm:w-[580px]"
             >
-              {/* Floating Tilted SELECTED WORK Tag */}
-              <motion.a
-                href="#projects"
-                initial={{ opacity: 0, y: -16, scale: 0.75, rotate: -3 }}
-                animate={{ opacity: 1, y: 0, scale: 1, rotate: -3 }}
+              {/* Floating Water-Wave Tilting SELECTED WORK Chip */}
+              <motion.div
+                initial={{ opacity: 0, y: -16, scale: 0.75 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.6, delay: 0.42, ease: EASE_JAXON }}
-                whileHover={{ scale: 1.06, rotate: 0 }}
-                className="absolute -top-3 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#0c0407] px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-white uppercase shadow-md sm:-top-4"
+                className="absolute -top-3 left-1/2 z-30 -translate-x-1/2 sm:-top-4"
               >
-                <Sparkles aria-hidden="true" className="h-3 w-3" />
-                <span>Selected Work</span>
-              </motion.a>
+                <motion.a
+                  href="#projects"
+                  animate={
+                    prefersReducedMotion
+                      ? { y: 0, rotate: -3 }
+                      : {
+                          y: [0, -4, 0, 3, 0],
+                          rotate: [-4.4, -1.0, -4.4],
+                        }
+                  }
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0.2 }
+                      : {
+                          duration: 4.8,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }
+                  }
+                  whileHover={{ scale: 1.08, rotate: 0 }}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0c0407] px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-white uppercase shadow-md"
+                >
+                  <Sparkles aria-hidden="true" className="h-3 w-3" />
+                  <span>Selected Work</span>
+                </motion.a>
+              </motion.div>
 
               {/* Desktop 5-Card Fanned Stack (sm and up) */}
               <div className="hidden sm:block">
@@ -207,10 +229,8 @@ export function HeroSection() {
                     : card.baseRotate;
 
                   return (
-                    <motion.a
+                    <motion.div
                       key={card.id}
-                      href={card.href}
-                      aria-label={card.title}
                       onMouseEnter={() => setHoveredCardId(card.id)}
                       onMouseLeave={() => setHoveredCardId(null)}
                       initial={{
@@ -225,7 +245,7 @@ export function HeroSection() {
                         x: spreadShift,
                         y: isThisHovered ? -22 : 0,
                         scale: isThisHovered ? 1.06 : 1,
-                        rotate: isThisHovered ? card.baseRotate * 0.3 : spreadRotate,
+                        rotate: isThisHovered ? card.baseRotate * 0.25 : spreadRotate,
                       }}
                       transition={{
                         opacity: { duration: 0.55, delay: card.delay, ease: EASE_JAXON },
@@ -238,24 +258,50 @@ export function HeroSection() {
                         left: `${card.leftDesktop}px`,
                         top: `${card.topDesktop}px`,
                         zIndex: isThisHovered ? 40 : card.baseZ,
-                        boxShadow: isThisHovered
-                          ? "0 28px 54px rgba(12, 4, 7, 0.28), 0 10px 20px rgba(12, 4, 7, 0.14)"
-                          : "0 18px 36px rgba(12, 4, 7, 0.18), 0 6px 12px rgba(12, 4, 7, 0.1)",
                       }}
-                      className="group absolute block h-[258px] w-[188px] cursor-pointer overflow-hidden rounded-[10px] border-[4px] border-white bg-[#141418]"
+                      className="absolute h-[258px] w-[188px]"
                     >
-                      <Image
-                        src={card.image}
-                        alt={card.alt}
-                        fill
-                        priority={idx === 2}
-                        sizes="190px"
-                        className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                      />
-                      <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent px-3 py-2.5 font-mono text-[10px] tracking-[0.12em] text-white uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        {card.title}
-                      </span>
-                    </motion.a>
+                      <motion.a
+                        href={card.href}
+                        aria-label={card.title}
+                        animate={
+                          prefersReducedMotion || isThisHovered
+                            ? { y: 0, rotate: 0 }
+                            : {
+                                y: [0, -5, 0, 4, 0],
+                                rotate: [-1.5, 1.5, -1.5],
+                              }
+                        }
+                        transition={
+                          prefersReducedMotion || isThisHovered
+                            ? { duration: 0.25, ease: EASE_JAXON }
+                            : {
+                                duration: 5.2,
+                                delay: idx * 0.45,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                              }
+                        }
+                        style={{
+                          boxShadow: isThisHovered
+                            ? "0 28px 54px rgba(12, 4, 7, 0.28), 0 10px 20px rgba(12, 4, 7, 0.14)"
+                            : "0 18px 36px rgba(12, 4, 7, 0.18), 0 6px 12px rgba(12, 4, 7, 0.1)",
+                        }}
+                        className="group relative block h-full w-full cursor-pointer overflow-hidden rounded-[10px] border-[4px] border-white bg-[#141418]"
+                      >
+                        <Image
+                          src={card.image}
+                          alt={card.alt}
+                          fill
+                          priority={idx === 2}
+                          sizes="190px"
+                          className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                        />
+                        <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent px-3 py-2.5 font-mono text-[10px] tracking-[0.12em] text-white uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                          {card.title}
+                        </span>
+                      </motion.a>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -263,10 +309,8 @@ export function HeroSection() {
               {/* Mobile 5-Card Fanned Stack (below sm) */}
               <div className="block sm:hidden">
                 {cards.map((card, idx) => (
-                  <motion.a
+                  <motion.div
                     key={`${card.id}-mobile`}
-                    href={card.href}
-                    aria-label={card.title}
                     initial={{
                       opacity: 0,
                       x: card.originX * 0.55,
@@ -281,7 +325,6 @@ export function HeroSection() {
                       scale: 1,
                       rotate: card.baseRotate,
                     }}
-                    whileTap={{ y: -10, scale: 1.04 }}
                     transition={{
                       duration: 0.75,
                       delay: card.delay,
@@ -291,19 +334,46 @@ export function HeroSection() {
                       left: `${card.leftMobile}px`,
                       top: `${card.topMobile}px`,
                       zIndex: card.baseZ,
-                      boxShadow: "0 14px 28px rgba(12, 4, 7, 0.18)",
                     }}
-                    className="absolute block h-[160px] w-[116px] overflow-hidden rounded-[8px] border-[3px] border-white bg-[#141418]"
+                    className="absolute h-[160px] w-[116px]"
                   >
-                    <Image
-                      src={card.image}
-                      alt={card.alt}
-                      fill
-                      priority={idx === 2}
-                      sizes="116px"
-                      className="object-cover object-center"
-                    />
-                  </motion.a>
+                    <motion.a
+                      href={card.href}
+                      aria-label={card.title}
+                      animate={
+                        prefersReducedMotion
+                          ? { y: 0, rotate: 0 }
+                          : {
+                              y: [0, -4, 0, 3, 0],
+                              rotate: [-1.4, 1.4, -1.4],
+                            }
+                      }
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0.2 }
+                          : {
+                              duration: 5.0,
+                              delay: idx * 0.4,
+                              repeat: Infinity,
+                              ease: "easeInOut",
+                            }
+                      }
+                      whileTap={{ y: -10, scale: 1.04 }}
+                      style={{
+                        boxShadow: "0 14px 28px rgba(12, 4, 7, 0.18)",
+                      }}
+                      className="relative block h-full w-full overflow-hidden rounded-[8px] border-[3px] border-white bg-[#141418]"
+                    >
+                      <Image
+                        src={card.image}
+                        alt={card.alt}
+                        fill
+                        priority={idx === 2}
+                        sizes="116px"
+                        className="object-cover object-center"
+                      />
+                    </motion.a>
+                  </motion.div>
                 ))}
               </div>
             </div>
