@@ -120,16 +120,31 @@ function StackProjectCard({
             </span>
           </span>
 
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#52525b] transition-colors hover:text-[#0c0407]"
-          >
-            <GitHubIcon className="h-3.5 w-3.5" />
-            <span>GitHub</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1 rounded-full border border-[#0c0407]/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#0c0407] transition-colors hover:border-[#0c0407] hover:bg-[#0c0407] hover:text-white"
+              >
+                <span>Live Site</span>
+                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+              </a>
+            )}
+
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#52525b] transition-colors hover:text-[#0c0407]"
+            >
+              <GitHubIcon className="h-3.5 w-3.5" />
+              <span>GitHub</span>
+            </a>
+          </div>
         </div>
       </div>
     </motion.article>
